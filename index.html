@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F6F2">
+    <title>Today — Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="todo-app">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Today</p>
+                <h1 id="greeting">Good afternoon.</h1>
+                <p class="subtitle">A little progress goes a long way.</p>
+            </div>
+            <div class="task-badge" aria-label="Task count">
+                <span id="task-count" class="task-count" aria-live="polite">0</span>
+                <span class="badge-label">tasks</span>
+            </div>
+        </header>
+
+        <form class="entry-row">
+            <label class="sr-only" for="todo-input">New task</label>
+            <input type="text" id="todo-input" placeholder="What needs to get done?" autocomplete="off">
+            <button id="add-btn" type="button" aria-label="Add todo">
+                <span aria-hidden="true">+</span>
+                <span class="button-label">Add</span>
+            </button>
+        </form>
+
+        <section class="progress-section" aria-label="Task progress">
+            <div class="progress-copy">
+                <span>Progress</span>
+                <span id="progress-label">0 of 0 completed</span>
+            </div>
+            <div
+                id="progress-track"
+                class="progress-track"
+                role="progressbar"
+                aria-label="Completed tasks"
+                aria-valuemin="0"
+                aria-valuemax="0"
+                aria-valuenow="0"
+            >
+                <span id="progress-fill" class="progress-fill"></span>
+            </div>
+        </section>
+
+        <nav class="task-filters" aria-label="Task filters">
+            <button class="filter-btn is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </nav>
+
+        <section class="archive" aria-label="Task list">
+            <ul id="todo-list" aria-live="polite"></ul>
+            <p id="empty-state" class="empty-state" role="status" hidden></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
